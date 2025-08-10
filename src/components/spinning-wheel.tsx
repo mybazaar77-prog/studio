@@ -8,7 +8,7 @@ type SpinningWheelProps = {
 }
 
 const segments = [
-    { color: "#FBBF24" },
+    { color: "#16A34A" },
     { color: "#3B82F6", text: "5" },
     { color: "#FBBF24" },
     { color: "#3B82F6", text: "10" },
