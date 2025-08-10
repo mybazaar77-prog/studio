@@ -43,10 +43,6 @@ export default function HomePage() {
           <ArrowLeft className="h-6 w-6" />
         </Button>
         <div className="flex-1 text-center">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="inline-block">
-                <circle cx="20" cy="20" r="18" stroke="#00AEEF" strokeWidth="4"/>
-                <circle cx="20" cy="20" r="12" stroke="#00AEEF" strokeWidth="4"/>
-            </svg>
         </div>
         <div className="w-10"></div>
       </header>
