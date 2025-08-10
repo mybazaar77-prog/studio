@@ -18,7 +18,8 @@ import { useToast } from "@/hooks/use-toast";
 
 const numSegments = segments.length;
 const anglePerSegment = 360 / numSegments;
-const offset = -anglePerSegment * (segments.findIndex(s => s.text === '1') + 0.5);
+// We'll consider the top of the wheel (0 degrees) as the winning position.
+const offset = anglePerSegment / 2;
 
 
 export default function HomePage() {
@@ -48,12 +49,8 @@ export default function HomePage() {
     setTimeout(() => {
       setIsSpinning(false);
       
-      const finalAngle = (newRotation - offset) % 360;
-      const winningSegmentAngle = 360 - finalAngle;
-      let winningIndex = Math.floor(winningSegmentAngle / anglePerSegment);
-      if (winningIndex >= numSegments) {
-        winningIndex = numSegments -1;
-      }
+      const finalAngle = 360 - (newRotation % 360) + offset;
+      let winningIndex = Math.floor(finalAngle / anglePerSegment) % numSegments;
       
       const prizeText = segments[winningIndex]?.text;
       if (prizeText) {
@@ -105,7 +102,7 @@ export default function HomePage() {
         </div>
 
         <div className="relative flex items-center justify-center my-4">
-            <div className="absolute top-[-20px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[30px] border-t-red-500" />
+            <div className="absolute top-[-20px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[30px] border-t-primary" />
             <SpinningWheel rotation={rotation} />
         </div>
         
