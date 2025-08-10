@@ -7,7 +7,7 @@ type SpinningWheelProps = {
     rotation: number;
 }
 
-const segments = [
+export const segments = [
     { color: "#16A34A", text: "99" },
     { color: "#3B82F6", text: "5" },
     { color: "#FBBF24", text: "1" },

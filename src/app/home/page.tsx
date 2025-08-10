@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { SpinningWheel } from "@/components/spinning-wheel";
+import { SpinningWheel, segments } from "@/components/spinning-wheel";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,7 +14,10 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import Link from "next/link";
+import { useToast } from "@/hooks/use-toast";
 
+const numSegments = segments.length;
+const anglePerSegment = 360 / numSegments;
 
 export default function HomePage() {
   const [rotation, setRotation] = useState(0);
@@ -23,6 +26,7 @@ export default function HomePage() {
   const [showAdDialog, setShowAdDialog] = useState(false);
   const [isWatchingAd, setIsWatchingAd] = useState(false);
   const [balance, setBalance] = useState(150);
+  const { toast } = useToast();
 
   const handleSpinClick = () => {
     if (isSpinning || isWatchingAd) return;
@@ -34,21 +38,35 @@ export default function HomePage() {
 
     setIsSpinning(true);
     setSpinsRemaining(prev => prev - 1);
-    // Spin at least 5 times plus a random amount
-    const newRotation = rotation + Math.floor(Math.random() * 360) + 360 * 5; 
+    
+    const randomSpin = Math.floor(Math.random() * 360);
+    const newRotation = rotation + randomSpin + 360 * 5; 
     setRotation(newRotation);
 
-    // The wheel spins for 4 seconds (4000ms) due to the CSS transition in spinning-wheel.tsx
     setTimeout(() => {
       setIsSpinning(false);
-      // You can add logic here to determine the prize based on the final rotation
+      
+      const finalAngle = newRotation % 360;
+      const winningSegmentAngle = 360 - finalAngle;
+      const winningIndex = Math.floor(winningSegmentAngle / anglePerSegment);
+      
+      const prizeText = segments[winningIndex]?.text;
+      if (prizeText) {
+        const prizeAmount = parseInt(prizeText, 10);
+        if (!isNaN(prizeAmount)) {
+          setBalance(prev => prev + prizeAmount);
+          toast({
+            title: "Congratulations!",
+            description: `You won $${prizeAmount}!`,
+          });
+        }
+      }
     }, 4000); 
   };
   
   const handleWatchAd = () => {
     setShowAdDialog(false);
     setIsWatchingAd(true);
-    // Simulate watching an ad for 3 seconds
     setTimeout(() => {
       setIsWatchingAd(false);
       setSpinsRemaining(2);
@@ -72,7 +90,7 @@ export default function HomePage() {
             Balance: ${balance}
         </div>
 
-        <div className="relative flex items-center justify-center">
+        <div className="relative flex items-center justify-center my-4">
            <SpinningWheel rotation={rotation} />
         </div>
         
@@ -80,7 +98,7 @@ export default function HomePage() {
             Spins Remaining: {spinsRemaining}
         </div>
 
-        <div className="w-full max-w-sm space-y-2 mt-4">
+        <div className="w-full max-w-sm space-y-2 mt-8">
             <Button
                 onClick={handleSpinClick}
                 disabled={isSpinning || isWatchingAd}
