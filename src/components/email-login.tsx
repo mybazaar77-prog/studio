@@ -34,7 +34,15 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     )
   }
 
-export function EmailLogin() {
+type EmailLoginProps = {
+  onLogin: () => void;
+};
+
+export function EmailLogin({ onLogin }: EmailLoginProps) {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    onLogin();
+  };
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
       <Card className="mx-auto max-w-sm">
@@ -45,7 +53,7 @@ export function EmailLogin() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4">
+          <form onSubmit={handleSubmit} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -58,11 +66,11 @@ export function EmailLogin() {
             <Button type="submit" className="w-full">
               Login
             </Button>
-             <Button variant="outline" className="w-full">
+             <Button variant="outline" className="w-full" type="button" onClick={onLogin}>
                 <GoogleIcon className="mr-2" />
                 Continue with Google
             </Button>
-          </div>
+          </form>
         </CardContent>
       </Card>
     </div>
