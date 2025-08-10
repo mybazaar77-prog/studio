@@ -2,19 +2,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { SpinningWheel } from "@/components/spinning-wheel";
-
-function PointerIcon() {
-    return (
-        <svg width="60" height="80" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M30 0L60 30H0L30 0Z" fill="#F8F3D4"/>
-            <circle cx="30" cy="55" r="25" fill="#F8F3D4"/>
-            <circle cx="30" cy="55" r="15" fill="#6B7280"/>
-        </svg>
-    )
-}
 
 
 export default function HomePage() {
@@ -37,29 +26,18 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-br from-blue-200 to-green-200 text-foreground dark">
-      <header className="flex h-16 items-center justify-between px-4">
-        <Button variant="ghost" size="icon">
-          <ArrowLeft className="h-6 w-6" />
-        </Button>
-        <div className="flex-1 text-center">
-        </div>
-        <div className="w-10"></div>
-      </header>
-      <main className="flex flex-1 flex-col items-center justify-around p-4 text-center">
-        <div className="space-y-4">
-            <h1 className="text-3xl font-bold">Spin the wheel and win the money</h1>
-        </div>
-
+    <div className="flex min-h-screen flex-col bg-gradient-to-br from-green-100 to-blue-100 text-foreground dark">
+      <main className="flex flex-1 flex-col items-center justify-center p-4 text-center">
+        
         <div className="relative flex items-center justify-center">
            <SpinningWheel rotation={rotation} />
         </div>
 
-        <div className="w-full max-w-sm space-y-4">
+        <div className="w-full max-w-sm space-y-4 mt-8">
             <Button
                 onClick={handleSpinClick}
                 disabled={isSpinning}
-                className="w-full h-12 text-xl font-bold rounded-lg"
+                className="w-full h-12 text-xl font-bold rounded-lg bg-gray-800 hover:bg-gray-700 text-white"
             >
                 {isSpinning ? "Spinning..." : "Spin"}
             </Button>

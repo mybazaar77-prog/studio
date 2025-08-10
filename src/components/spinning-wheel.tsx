@@ -3,49 +3,43 @@
 
 import { cn } from "@/lib/utils";
 
-const segments = [
-  { color: "bg-gray-200" },
-  { color: "bg-gray-200" },
-  { color: "bg-gray-200" },
-  { color: "bg-gray-200" },
-  { color: "bg-gray-200" },
-  { color: "bg-gray-200" },
-  { color: "bg-gray-200" },
-  { color: "bg-gray-200" },
-];
-
 type SpinningWheelProps = {
     rotation: number;
 }
 
 export function SpinningWheel({ rotation }: SpinningWheelProps) {
-  const segmentAngle = 360 / segments.length;
   return (
-    <div className="relative w-80 h-80 rounded-full border-[16px] border-white bg-gray-200 shadow-2xl">
-      <div
-        className="relative w-full h-full rounded-full overflow-hidden transition-transform duration-[4000ms] ease-out"
-        style={{ transform: `rotate(${rotation}deg)` }}
-      >
-        {segments.map((segment, index) => (
-          <div
-            key={index}
-            className={cn(
-              "absolute w-1/2 h-1/2 origin-bottom-right flex items-center justify-center",
-              segment.color
-            )}
-            style={{ transform: `rotate(${index * segmentAngle}deg) skewY(${-(90-segmentAngle)}deg)` }}
-          >
-             <div
-              className="transform -rotate-45 text-white font-bold text-2xl flex flex-col items-center"
-               style={{ skewY: `${(90-segmentAngle)}deg`, rotate: `${segmentAngle/2}deg` }}
-            >
-            </div>
-          </div>
-        ))}
-      </div>
-       <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-24 h-24 bg-teal-400 rounded-full border-8 border-white" />
-      </div>
+    <div className="relative w-96 h-96">
+      <svg viewBox="0 0 200 200" className="w-full h-full">
+        {/* Stand */}
+        <path d="M90 180 L110 180 L130 200 L70 200 Z" fill="black" />
+        
+        {/* Outer Structure */}
+        <circle cx="100" cy="100" r="80" fill="none" stroke="black" strokeWidth="8" />
+        <path d="M42 80 A 80 80 0 0 1 29 100 L 20 100 L 35 70 Z" fill="black" />
+        
+        {/* Spinning part */}
+        <g 
+            className="transition-transform duration-[4000ms] ease-out"
+            style={{ transform: `rotate(${rotation}deg)`, transformOrigin: '100px 100px' }}
+        >
+            <circle cx="100" cy="100" r="76" fill="#a0d2eb" stroke="black" strokeWidth="1" />
+            {/* Spokes */}
+            {[0, 45, 90, 135].map(angle => (
+                <line 
+                    key={angle}
+                    x1="100" 
+                    y1="100" 
+                    x2="100" 
+                    y2="24" 
+                    stroke="black" 
+                    strokeWidth="4" 
+                    transform={`rotate(${angle} 100 100)`}
+                />
+            ))}
+            <circle cx="100" cy="100" r="6" fill="white" stroke="black" strokeWidth="2" />
+        </g>
+      </svg>
     </div>
   );
 }
