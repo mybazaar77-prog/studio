@@ -24,7 +24,7 @@ const offset = -anglePerSegment / 2;
 export default function HomePage() {
   const [rotation, setRotation] = useState(offset);
   const [isSpinning, setIsSpinning] = useState(false);
-  const [spinsRemaining, setSpinsRemaining] = useState(10);
+  const [spinsRemaining, setSpinsRemaining] = useState(7);
   const [showAdDialog, setShowAdDialog] = useState(false);
   const [isWatchingAd, setIsWatchingAd] = useState(false);
   const [balance, setBalance] = useState(150);
