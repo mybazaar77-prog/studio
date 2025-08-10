@@ -28,7 +28,7 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
           <div
             key={index}
             className={cn(
-              "absolute w-1/2 h-1/2 origin-bottom-right flex items-center justify-center",
+              "absolute w-1/2 h-1/2 origin-bottom-right flex items-center justify-center border-l-4 border-white",
               segment.color
             )}
             style={{ transform: `rotate(${index * segmentAngle}deg) skewY(${-(90-segmentAngle)}deg)` }}
@@ -49,3 +49,4 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
     </div>
   );
 }
+
