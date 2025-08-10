@@ -4,12 +4,12 @@
 import { cn } from "@/lib/utils";
 
 const segments = [
+  { color: "bg-red-500", label: "5" },
+  { color: "bg-blue-500", label: "35" },
+  { color: "bg-yellow-400", label: "49" },
+  { color: "bg-green-500", label: "99" },
   { color: "bg-yellow-400", label: "10" },
-  { color: "bg-blue-500", label: "5" },
-  { color: "bg-yellow-400", label: "20" },
-  { color: "bg-blue-500", label: "1" },
-  { color: "bg-yellow-400", label: "99" },
-  { color: "bg-blue-500", label: "49" },
+  { color: "bg-blue-500", label: "20" },
 ];
 
 type SpinningWheelProps = {
