@@ -95,14 +95,6 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-gradient-to-br from-green-100 to-blue-100 text-foreground dark">
-       {/* Pointer */}
-       <div className="absolute top-[calc(50%-15px)] left-[calc(50%-112px-20px)] z-10" style={{
-        width: 0,
-        height: 0,
-        borderTop: '15px solid transparent',
-        borderBottom: '15px solid transparent',
-        borderRight: '20px solid #dc2626' /* Red arrow */
-      }}></div>
 
       <main className="flex flex-1 flex-col items-center justify-center p-4 text-center">
         
