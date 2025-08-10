@@ -105,7 +105,8 @@ export default function HomePage() {
         </div>
 
         <div className="relative flex items-center justify-center my-4">
-           <SpinningWheel rotation={rotation} />
+            <div className="absolute top-[-20px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[30px] border-t-red-500" />
+            <SpinningWheel rotation={rotation} />
         </div>
         
         <div className="mt-4 text-2xl font-bold text-gray-800">
