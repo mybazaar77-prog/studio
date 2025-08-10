@@ -22,12 +22,12 @@ const anglePerSegment = 360 / numSegments;
 
 export function SpinningWheel({ rotation }: SpinningWheelProps) {
   return (
-    <div className="relative w-96 h-96">
+    <div className="relative w-80 h-80">
       {/* Pointer */}
       <svg
         className="absolute -top-8 left-1/2 -translate-x-1/2 z-10"
-        width="40"
-        height="48"
+        width="32"
+        height="40"
         viewBox="0 0 40 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -36,9 +36,9 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
         <path d="M20 48L40 24L30 24L20 36L10 24L0 24L20 48Z" fill="#15803D" />
       </svg>
       <div
-        className="relative w-96 h-96 rounded-full"
+        className="relative w-80 h-80 rounded-full"
         style={{
-          border: '16px solid #16A34A',
+          border: '12px solid #16A34A',
         }}
       >
         <div
@@ -66,7 +66,7 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
               return <path key={index} d={pathData} fill={segment.color} />;
             })}
              {/* Center circle */}
-            <circle cx="100" cy="100" r="20" fill="#0D9488" />
+            <circle cx="100" cy="100" r="15" fill="#0D9488" />
              {/* Numbers */}
              {segments.map((segment, index) => {
               if (!segment.text) return null;
@@ -84,7 +84,7 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
                   dy="0.35em"
                   textAnchor="middle"
                   fill="white"
-                  fontSize="16"
+                  fontSize="14"
                   fontWeight="bold"
                   transform={`rotate(${angle * 180 / Math.PI + 90}, ${x}, ${y})`}
                 >
@@ -96,7 +96,7 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
         </div>
       </div>
        {/* Stand */}
-       <div className="absolute bottom-[-60px] left-1/2 -translate-x-1/2 w-40 h-20 bg-green-700" style={{ clipPath: 'polygon(20% 0, 80% 0, 100% 100%, 0% 100%)' }}/>
+       <div className="absolute bottom-[-50px] left-1/2 -translate-x-1/2 w-32 h-16 bg-green-700" style={{ clipPath: 'polygon(20% 0, 80% 0, 100% 100%, 0% 100%)' }}/>
     </div>
   );
 }
