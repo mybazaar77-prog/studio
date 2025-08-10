@@ -60,10 +60,18 @@ export default function HomePage() {
         const prizeAmount = parseInt(prizeText, 10);
         if (!isNaN(prizeAmount)) {
           setBalance(prev => prev + prizeAmount);
-          toast({
-            title: "Congratulations!",
-            description: `You won ${prizeAmount}!`,
-          });
+          if (prizeAmount > 0) {
+            toast({
+              title: "Congratulations!",
+              description: `You won ${prizeAmount}!`,
+            });
+          } else {
+            toast({
+              title: "Oh no!",
+              description: `You lost ${Math.abs(prizeAmount)}!`,
+              variant: "destructive",
+            });
+          }
         }
       }
     }, 4000); 

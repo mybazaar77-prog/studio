@@ -13,6 +13,7 @@ export const segments = [
     { color: "#FBBF24", text: "35" },
     { color: "#FBBF24", text: "49" },
     { color: "#16A34A", text: "99" },
+    { color: "#3B82F6", text: "-20" },
     { color: "#3B82F6", text: "5" },
   ];
 
@@ -23,12 +24,12 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
   return (
     <div className="relative w-56 h-56">
       {/* Pointer */}
-      <div className="absolute top-1/2 -right-4 -translate-y-1/2 z-10" style={{
+      <div className="absolute top-[calc(50%-15px)] -left-4 z-10" style={{
         width: 0,
         height: 0,
         borderTop: '15px solid transparent',
         borderBottom: '15px solid transparent',
-        borderLeft: '20px solid #dc2626' /* Red arrow */
+        borderRight: '20px solid #dc2626' /* Red arrow */
       }}></div>
       <div
         className="relative w-full h-full rounded-full"
