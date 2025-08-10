@@ -23,14 +23,6 @@ const anglePerSegment = 360 / numSegments;
 export function SpinningWheel({ rotation }: SpinningWheelProps) {
   return (
     <div className="relative w-56 h-56">
-      {/* Pointer */}
-      <div className="absolute top-[calc(50%-15px)] -left-4 z-10" style={{
-        width: 0,
-        height: 0,
-        borderTop: '15px solid transparent',
-        borderBottom: '15px solid transparent',
-        borderRight: '20px solid #dc2626' /* Red arrow */
-      }}></div>
       <div
         className="relative w-full h-full rounded-full"
         style={{
@@ -96,3 +88,4 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
     </div>
   );
 }
+
