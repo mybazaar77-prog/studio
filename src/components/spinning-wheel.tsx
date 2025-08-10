@@ -4,12 +4,12 @@
 import { cn } from "@/lib/utils";
 
 const segments = [
-  { color: "bg-red-500", label: "5" },
-  { color: "bg-blue-500", label: "35" },
-  { color: "bg-yellow-400", label: "49" },
-  { color: "bg-green-500", label: "99" },
-  { color: "bg-yellow-400", label: "10" },
-  { color: "bg-blue-500", label: "20" },
+  { color: "bg-red-500" },
+  { color: "bg-blue-500" },
+  { color: "bg-yellow-400" },
+  { color: "bg-green-500" },
+  { color: "bg-yellow-400" },
+  { color: "bg-blue-500" },
 ];
 
 type SpinningWheelProps = {
@@ -37,8 +37,6 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
               className="transform -rotate-45 text-white font-bold text-2xl flex flex-col items-center"
                style={{ skewY: `${(90-segmentAngle)}deg`, rotate: `${segmentAngle/2}deg` }}
             >
-                <span>{segment.label}</span>
-                <span className="text-sm font-light -mt-1">$</span>
             </div>
           </div>
         ))}
