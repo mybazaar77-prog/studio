@@ -13,6 +13,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import Link from "next/link";
 
 
 export default function HomePage() {
@@ -21,6 +22,7 @@ export default function HomePage() {
   const [spinsRemaining, setSpinsRemaining] = useState(10);
   const [showAdDialog, setShowAdDialog] = useState(false);
   const [isWatchingAd, setIsWatchingAd] = useState(false);
+  const [balance, setBalance] = useState(150);
 
   const handleSpinClick = () => {
     if (isSpinning || isWatchingAd) return;
@@ -64,17 +66,21 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col bg-gradient-to-br from-green-100 to-blue-100 text-foreground dark">
       <main className="flex flex-1 flex-col items-center justify-center p-4 text-center">
         
-        <h1 className="text-4xl font-bold text-gray-800 mb-4">Spin and Win real money</h1>
+        <h1 className="text-4xl font-bold text-gray-800 mb-2">Spin and Win real money</h1>
         
+        <div className="text-2xl font-bold text-gray-700 mb-4">
+            Balance: ${balance}
+        </div>
+
         <div className="relative flex items-center justify-center">
            <SpinningWheel rotation={rotation} />
         </div>
         
-        <div className="mt-8 text-2xl font-bold text-gray-800">
+        <div className="mt-4 text-2xl font-bold text-gray-800">
             Spins Remaining: {spinsRemaining}
         </div>
 
-        <div className="w-full max-w-sm space-y-4 mt-8">
+        <div className="w-full max-w-sm space-y-2 mt-4">
             <Button
                 onClick={handleSpinClick}
                 disabled={isSpinning || isWatchingAd}
@@ -82,6 +88,14 @@ export default function HomePage() {
             >
                 {getButtonText()}
             </Button>
+             <Link href="/withdraw" passHref>
+              <Button
+                variant="outline"
+                className="w-full h-12 text-xl font-bold rounded-lg"
+              >
+                Withdraw
+              </Button>
+            </Link>
         </div>
         <AlertDialog open={showAdDialog} onOpenChange={setShowAdDialog}>
           <AlertDialogContent>
