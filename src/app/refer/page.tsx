@@ -34,7 +34,11 @@ export default function ReferPage() {
                     <div className="absolute -top-10 -left-10 w-32 h-32 bg-white/20 rounded-full"></div>
                     <div className="absolute -bottom-12 -right-8 w-24 h-24 bg-white/20 rounded-full"></div>
                     <h1 className="text-4xl font-bold text-white drop-shadow-md">Refer & Win</h1>
-                    <p className="text-lg text-white/90 mt-2">Earn upto 50000 coins</p>
+                    <div className="text-lg text-white/90 mt-2 space-y-1">
+                        <p>1st Refer: 10 Rupees</p>
+                        <p>2nd Refer: 30 Rupees</p>
+                        <p>3rd Refer: 50 Rupees</p>
+                    </div>
                     <div className="relative mt-4 h-32">
                         <Image src="https://placehold.co/300x200.png" data-ai-hint="mailbox letter" alt="Referral illustration" layout="fill" objectFit="contain" />
                     </div>
