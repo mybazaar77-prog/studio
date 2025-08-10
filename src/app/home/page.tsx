@@ -18,7 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 
 const numSegments = segments.length;
 const anglePerSegment = 360 / numSegments;
-const offset = -anglePerSegment * (segments.findIndex(s => s.text === '5') + 0.5);
+const offset = -anglePerSegment * (segments.findIndex(s => s.text === '5') + 0.2);
 
 
 export default function HomePage() {
