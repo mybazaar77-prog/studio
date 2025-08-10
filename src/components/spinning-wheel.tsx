@@ -7,39 +7,71 @@ type SpinningWheelProps = {
     rotation: number;
 }
 
+const segments = [
+    { color: "#FBBF24" },
+    { color: "#3B82F6" },
+    { color: "#FBBF24" },
+    { color: "#3B82F6" },
+    { color: "#FBBF24" },
+    { color: "#3B82F6" },
+    { color: "#FBBF24" },
+  ];
+
+const numSegments = segments.length;
+const anglePerSegment = 360 / numSegments;
+
 export function SpinningWheel({ rotation }: SpinningWheelProps) {
   return (
     <div className="relative w-96 h-96">
-      <svg viewBox="0 0 200 200" className="w-full h-full">
-        {/* Stand */}
-        <path d="M90 180 L110 180 L130 200 L70 200 Z" fill="black" />
-        
-        {/* Outer Structure */}
-        <circle cx="100" cy="100" r="80" fill="none" stroke="black" strokeWidth="8" />
-        <path d="M42 80 A 80 80 0 0 1 29 100 L 20 100 L 35 70 Z" fill="black" />
-        
-        {/* Spinning part */}
-        <g 
-            className="transition-transform duration-[4000ms] ease-out"
-            style={{ transform: `rotate(${rotation}deg)`, transformOrigin: '100px 100px' }}
-        >
-            <circle cx="100" cy="100" r="76" fill="#a0d2eb" stroke="black" strokeWidth="1" />
-            {/* Spokes */}
-            {[0, 45, 90, 135].map(angle => (
-                <line 
-                    key={angle}
-                    x1="100" 
-                    y1="100" 
-                    x2="100" 
-                    y2="24" 
-                    stroke="black" 
-                    strokeWidth="4" 
-                    transform={`rotate(${angle} 100 100)`}
-                />
-            ))}
-            <circle cx="100" cy="100" r="6" fill="white" stroke="black" strokeWidth="2" />
-        </g>
+      {/* Pointer */}
+      <svg
+        className="absolute -top-8 left-1/2 -translate-x-1/2 z-10"
+        width="40"
+        height="48"
+        viewBox="0 0 40 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M20 0L40 24L30 24L20 12L10 24L0 24L20 0Z" fill="#15803D" />
+        <path d="M20 48L40 24L30 24L20 36L10 24L0 24L20 48Z" fill="#15803D" />
       </svg>
+      <div
+        className="relative w-96 h-96 rounded-full"
+        style={{
+          border: '16px solid #16A34A',
+        }}
+      >
+        <div
+          className="w-full h-full transition-transform duration-[4000ms] ease-out"
+          style={{ transform: `rotate(${rotation}deg)` }}
+        >
+          <svg viewBox="0 0 200 200" className="w-full h-full">
+            {segments.map((segment, index) => {
+              const startAngle = index * anglePerSegment;
+              const endAngle = startAngle + anglePerSegment;
+              const startX = 100 + 100 * Math.cos((startAngle * Math.PI) / 180);
+              const startY = 100 + 100 * Math.sin((startAngle * Math.PI) / 180);
+              const endX = 100 + 100 * Math.cos((endAngle * Math.PI) / 180);
+              const endY = 100 + 100 * Math.sin((endAngle * Math.PI) / 180);
+
+              const largeArcFlag = anglePerSegment > 180 ? 1 : 0;
+
+              const pathData = [
+                `M 100,100`, // Move to center
+                `L ${startX},${startY}`, // Line to start of arc
+                `A 100,100 0 ${largeArcFlag} 1 ${endX},${endY}`, // Arc to end
+                `L 100,100`, // Line back to center
+              ].join(" ");
+
+              return <path key={index} d={pathData} fill={segment.color} />;
+            })}
+             {/* Center circle */}
+            <circle cx="100" cy="100" r="20" fill="#0D9488" />
+          </svg>
+        </div>
+      </div>
+       {/* Stand */}
+       <div className="absolute bottom-[-60px] left-1/2 -translate-x-1/2 w-40 h-20 bg-green-700" style={{ clipPath: 'polygon(20% 0, 80% 0, 100% 100%, 0% 100%)' }}/>
     </div>
   );
 }
