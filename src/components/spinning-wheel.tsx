@@ -9,11 +9,11 @@ type SpinningWheelProps = {
 
 const segments = [
     { color: "#FBBF24" },
-    { color: "#3B82F6" },
+    { color: "#3B82F6", text: "5" },
     { color: "#FBBF24" },
-    { color: "#3B82F6" },
+    { color: "#3B82F6", text: "10" },
     { color: "#FBBF24" },
-    { color: "#3B82F6" },
+    { color: "#3B82F6", text: "20" },
     { color: "#FBBF24" },
   ];
 
@@ -67,6 +67,31 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
             })}
              {/* Center circle */}
             <circle cx="100" cy="100" r="20" fill="#0D9488" />
+             {/* Numbers */}
+             {segments.map((segment, index) => {
+              if (!segment.text) return null;
+              
+              const angle = (index * anglePerSegment + anglePerSegment / 2) * Math.PI / 180;
+              const radius = 75;
+              const x = 100 + radius * Math.cos(angle);
+              const y = 100 + radius * Math.sin(angle);
+
+              return (
+                <text
+                  key={index}
+                  x={x}
+                  y={y}
+                  dy="0.35em"
+                  textAnchor="middle"
+                  fill="white"
+                  fontSize="16"
+                  fontWeight="bold"
+                  transform={`rotate(${angle * 180 / Math.PI + 90}, ${x}, ${y})`}
+                >
+                  {segment.text}
+                </text>
+              );
+            })}
           </svg>
         </div>
       </div>
