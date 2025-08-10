@@ -36,7 +36,7 @@ export default function WithdrawPage() {
     console.log(`Withdrawing ${amount} to ${upiId}`);
     toast({
       title: "Success",
-      description: `Withdrawal request for $${amount} to ${upiId} has been submitted.`,
+      description: `Withdrawal request for ${amount} to ${upiId} has been submitted.`,
     });
     setUpiId("");
     setAmount("");

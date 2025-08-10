@@ -27,7 +27,7 @@ export default function HomePage() {
   const [spinsRemaining, setSpinsRemaining] = useState(7);
   const [showAdDialog, setShowAdDialog] = useState(false);
   const [isWatchingAd, setIsWatchingAd] = useState(false);
-  const [balance, setBalance] = useState(150);
+  const [balance, setBalance] = useState(100);
   const { toast } = useToast();
 
   const handleSpinClick = () => {
@@ -62,7 +62,7 @@ export default function HomePage() {
           setBalance(prev => prev + prizeAmount);
           toast({
             title: "Congratulations!",
-            description: `You won $${prizeAmount}!`,
+            description: `You won ${prizeAmount}!`,
           });
         }
       }
@@ -92,7 +92,7 @@ export default function HomePage() {
         <h1 className="text-4xl font-bold text-gray-800 mb-2">Spin and Win real money</h1>
         
         <div className="text-2xl font-bold text-gray-700 mb-4">
-            Balance: ${balance}
+            Balance: {balance}
         </div>
 
         <div className="relative flex items-center justify-center my-4">
