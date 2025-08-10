@@ -32,6 +32,14 @@ export default function WithdrawPage() {
       });
       return;
     }
+    if (parseInt(amount, 10) < 500) {
+        toast({
+            title: "Error",
+            description: "Minimum withdrawal amount is 500.",
+            variant: "destructive",
+        });
+        return;
+    }
     // In a real app, you would process the withdrawal here
     console.log(`Withdrawing ${amount} to ${upiId}`);
     toast({
@@ -81,6 +89,9 @@ export default function WithdrawPage() {
                 required
                 />
             </div>
+             <p className="text-sm text-center text-muted-foreground pt-2">
+                Minimum withdrawal is 500.
+            </p>
             </CardContent>
             <CardFooter>
             <Button type="submit" className="w-full text-lg">
