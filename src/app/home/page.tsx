@@ -57,18 +57,6 @@ export default function HomePage() {
 
         <div className="relative flex items-center justify-center">
            <SpinningWheel rotation={rotation} />
-            <div className="absolute z-10">
-                <div className="relative w-2 h-40">
-                    <div
-                        className="absolute top-0 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-b-[30px] border-b-white"
-                    ></div>
-                     <div
-                        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-32 bg-white"
-                        style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' }}
-                    ></div>
-                    <div className="absolute bottom-[-15px] left-1/2 -translate-x-1/2 w-8 h-8 bg-white rounded-full"></div>
-                </div>
-            </div>
         </div>
 
         <div className="w-full max-w-sm space-y-4">
