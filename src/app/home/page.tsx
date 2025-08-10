@@ -33,7 +33,7 @@ export default function HomePage() {
            <SpinningWheel rotation={rotation} />
         </div>
 
-        <div className="w-full max-w-sm space-y-4 mt-8">
+        <div className="w-full max-w-sm space-y-4 mt-16">
             <Button
                 onClick={handleSpinClick}
                 disabled={isSpinning}
