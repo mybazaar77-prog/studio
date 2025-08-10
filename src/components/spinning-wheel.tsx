@@ -4,7 +4,7 @@
 import { cn } from "@/lib/utils";
 
 const segments = [
-  { color: "bg-red-500" },
+  { color: "bg-green-500" },
   { color: "bg-blue-500" },
   { color: "bg-yellow-400" },
   { color: "bg-green-500" },
