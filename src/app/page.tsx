@@ -1,5 +1,5 @@
-import { EmailApp } from '@/components/email-app';
+import { EmailLogin } from '@/components/email-login';
 
 export default function Home() {
-  return <EmailApp />;
+  return <EmailLogin />;
 }
