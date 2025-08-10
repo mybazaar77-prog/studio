@@ -14,7 +14,7 @@ export const segments = [
     { color: "#FBBF24", text: "49" },
     { color: "#16A34A", text: "99" },
     { color: "#EF4444", text: "-20" },
-    { color: "#3B82F6", text: "5" },
+    { color: "#8B5CF6", text: "5" },
   ];
 
 const numSegments = segments.length;
