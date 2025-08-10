@@ -96,15 +96,6 @@ export default function HomePage() {
         </div>
 
         <div className="relative flex items-center justify-center my-4">
-            <div className="absolute -top-4 -right-1 z-10" style={{ transform: 'rotate(180deg)' }}>
-                <div style={{
-                    width: 0,
-                    height: 0,
-                    borderTop: '15px solid transparent',
-                    borderBottom: '15px solid transparent',
-                    borderRight: '20px solid #dc2626'
-                }}></div>
-            </div>
            <SpinningWheel rotation={rotation} />
         </div>
         
