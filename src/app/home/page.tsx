@@ -1,5 +1,5 @@
-import { EmailApp } from '@/components/email-app';
+import { SpinScreen } from '@/components/spin-screen';
 
 export default function HomePage() {
-  return <EmailApp />;
+  return <SpinScreen />;
 }
