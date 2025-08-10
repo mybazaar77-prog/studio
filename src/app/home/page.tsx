@@ -33,7 +33,7 @@ export default function HomePage() {
       </header>
       <main className="flex flex-1 flex-col items-center justify-around p-4 text-center">
         <div className="space-y-4">
-            <h1 className="text-3xl font-bold">Spin the wheel and win the coins</h1>
+            <h1 className="text-3xl font-bold">Spin the wheel and win the money</h1>
         </div>
 
         <div className="relative flex items-center justify-center">
@@ -52,7 +52,6 @@ export default function HomePage() {
         </div>
 
         <div className="w-full max-w-sm space-y-4">
-            <p className="text-xl font-semibold">22/22 Game Left</p>
             <Button
                 onClick={handleSpinClick}
                 disabled={isSpinning}

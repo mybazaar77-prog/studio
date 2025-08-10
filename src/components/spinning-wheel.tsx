@@ -38,7 +38,7 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
               className="transform -rotate-45 skew-y-[45deg] text-white font-bold text-2xl flex flex-col items-center"
             >
                 <span>{segment.label}</span>
-                <span className="text-sm font-light -mt-1">. !</span>
+                <span className="text-sm font-light -mt-1">$</span>
             </div>
           </div>
         ))}
