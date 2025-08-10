@@ -64,6 +64,8 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col bg-gradient-to-br from-green-100 to-blue-100 text-foreground dark">
       <main className="flex flex-1 flex-col items-center justify-center p-4 text-center">
         
+        <h1 className="text-4xl font-bold text-gray-800 mb-4">Spin and Win real money</h1>
+        
         <div className="relative flex items-center justify-center">
            <SpinningWheel rotation={rotation} />
         </div>
