@@ -14,13 +14,15 @@ export default function HomePage() {
     if (isSpinning) return;
 
     setIsSpinning(true);
-    const newRotation = rotation + Math.floor(Math.random() * 360) + 360 * 5; // Spin at least 5 times
+    // Spin at least 5 times plus a random amount
+    const newRotation = rotation + Math.floor(Math.random() * 360) + 360 * 5; 
     setRotation(newRotation);
 
+    // The wheel spins for 4 seconds (4000ms) due to the CSS transition in spinning-wheel.tsx
     setTimeout(() => {
       setIsSpinning(false);
       // You can add logic here to determine the prize based on the final rotation
-    }, 4000); // Corresponds to the transition duration
+    }, 4000); 
   };
 
   return (
