@@ -59,7 +59,7 @@ export default function HomePage() {
             <Button
                 onClick={handleSpinClick}
                 disabled={isSpinning}
-                className="w-full h-12 bg-blue-500 hover:bg-blue-600 text-white text-xl font-bold rounded-lg"
+                className="w-full h-12 text-xl font-bold rounded-lg"
             >
                 {isSpinning ? "Spinning..." : "Spin"}
             </Button>
