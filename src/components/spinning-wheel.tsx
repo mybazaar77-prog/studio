@@ -22,7 +22,7 @@ const anglePerSegment = 360 / numSegments;
 
 export function SpinningWheel({ rotation }: SpinningWheelProps) {
   return (
-    <div className="relative w-80 h-80">
+    <div className="relative w-64 h-64">
       {/* Pointer */}
       <svg
         className="absolute -top-8 left-1/2 -translate-x-1/2 z-10"
@@ -36,7 +36,7 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
         <path d="M20 48L40 24L30 24L20 36L10 24L0 24L20 48Z" fill="#15803D" />
       </svg>
       <div
-        className="relative w-80 h-80 rounded-full"
+        className="relative w-64 h-64 rounded-full"
         style={{
           border: '12px solid #16A34A',
         }}
@@ -96,7 +96,7 @@ export function SpinningWheel({ rotation }: SpinningWheelProps) {
         </div>
       </div>
        {/* Stand */}
-       <div className="absolute bottom-[-50px] left-1/2 -translate-x-1/2 w-32 h-16 bg-green-700" style={{ clipPath: 'polygon(20% 0, 80% 0, 100% 100%, 0% 100%)' }}/>
+       <div className="absolute bottom-[-38px] left-1/2 -translate-x-1/2 w-24 h-12 bg-green-700" style={{ clipPath: 'polygon(20% 0, 80% 0, 100% 100%, 0% 100%)' }}/>
     </div>
   );
 }
