@@ -10,7 +10,7 @@ import Link from "next/link";
 
 export default function ReferPage() {
     const { toast } = useToast();
-    const referralCode = "c8d0e35c";
+    const referralCode = "SHARE2WIN";
 
     const copyToClipboard = () => {
         navigator.clipboard.writeText(referralCode);
