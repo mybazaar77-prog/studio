@@ -18,9 +18,11 @@ import { useToast } from "@/hooks/use-toast";
 
 const numSegments = segments.length;
 const anglePerSegment = 360 / numSegments;
+const offset = -anglePerSegment / 2;
+
 
 export default function HomePage() {
-  const [rotation, setRotation] = useState(0);
+  const [rotation, setRotation] = useState(offset);
   const [isSpinning, setIsSpinning] = useState(false);
   const [spinsRemaining, setSpinsRemaining] = useState(10);
   const [showAdDialog, setShowAdDialog] = useState(false);
@@ -40,15 +42,18 @@ export default function HomePage() {
     setSpinsRemaining(prev => prev - 1);
     
     const randomSpin = Math.floor(Math.random() * 360);
-    const newRotation = rotation + randomSpin + 360 * 5; 
+    const newRotation = rotation - (rotation % 360) + randomSpin + 360 * 5; 
     setRotation(newRotation);
 
     setTimeout(() => {
       setIsSpinning(false);
       
-      const finalAngle = newRotation % 360;
+      const finalAngle = (newRotation - offset) % 360;
       const winningSegmentAngle = 360 - finalAngle;
-      const winningIndex = Math.floor(winningSegmentAngle / anglePerSegment);
+      let winningIndex = Math.floor(winningSegmentAngle / anglePerSegment);
+      if (winningIndex >= numSegments) {
+        winningIndex = numSegments -1;
+      }
       
       const prizeText = segments[winningIndex]?.text;
       if (prizeText) {
