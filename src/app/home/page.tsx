@@ -83,14 +83,6 @@ export default function HomePage() {
     }, 3000);
   }
 
-  const handleAddBalance = () => {
-    setBalance(prev => prev + 100);
-    toast({
-      title: "Success!",
-      description: "100 has been added to your balance.",
-    });
-  };
-
   const getButtonText = () => {
     if (isSpinning) return "Spinning...";
     if (isWatchingAd) return "Watching Ad...";
@@ -126,13 +118,14 @@ export default function HomePage() {
             >
                 {getButtonText()}
             </Button>
-            <Button
+            <Link href="/add-balance" passHref>
+              <Button
                 variant="outline"
                 className="w-full h-12 text-xl font-bold rounded-lg"
-                onClick={handleAddBalance}
               >
                 Add Balance
               </Button>
+            </Link>
              <Link href="/withdraw" passHref>
               <Button
                 variant="outline"
