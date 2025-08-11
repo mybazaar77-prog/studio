@@ -101,8 +101,11 @@ export default function HomePage() {
             Balance: {balance}
         </div>
 
-        <div className="relative flex items-center justify-center my-4">
-            <div className="absolute top-[-20px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[30px] border-t-primary" />
+        <div className="relative flex items-center justify-center my-8">
+            <div className="absolute top-[-10px] left-1/2 -translate-x-1/2 w-0 h-0 
+              border-l-[15px] border-l-transparent 
+              border-r-[15px] border-r-transparent 
+              border-t-[20px] border-t-primary z-10" />
             <SpinningWheel rotation={rotation} />
         </div>
         
