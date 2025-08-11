@@ -1,9 +1,11 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useState } from "react";
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
     return (
@@ -35,13 +37,15 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   }
 
 type EmailLoginProps = {
-  onLogin: () => void;
+  onLogin: (referralCode: string) => void;
 };
 
 export function EmailLogin({ onLogin }: EmailLoginProps) {
+  const [referralCode, setReferralCode] = useState("");
+  
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onLogin();
+    onLogin(referralCode);
   };
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">
@@ -63,10 +67,19 @@ export function EmailLogin({ onLogin }: EmailLoginProps) {
                 required
               />
             </div>
+            <div className="grid gap-2">
+              <Label htmlFor="referral-code">Referral Code (Optional)</Label>
+              <Input
+                id="referral-code"
+                placeholder="Enter referral code"
+                value={referralCode}
+                onChange={(e) => setReferralCode(e.target.value)}
+              />
+            </div>
             <Button type="submit" className="w-full">
               Login
             </Button>
-             <Button variant="outline" className="w-full" type="button" onClick={onLogin}>
+             <Button variant="outline" className="w-full" type="button" onClick={() => onLogin(referralCode)}>
                 <GoogleIcon className="mr-2" />
                 Continue with Google
             </Button>

@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SpinningWheel, segments } from "@/components/spinning-wheel";
 import {
   AlertDialog,
@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
+import { useSearchParams } from "next/navigation";
 
 const numSegments = segments.length;
 const anglePerSegment = 360 / numSegments;
@@ -31,6 +32,23 @@ export default function HomePage() {
   const [isWatchingAd, setIsWatchingAd] = useState(false);
   const [balance, setBalance] = useState(100);
   const { toast } = useToast();
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const welcomeBonus = searchParams.get('welcomeBonus');
+    if (welcomeBonus) {
+        const bonusAmount = parseInt(welcomeBonus, 10);
+        if (!isNaN(bonusAmount)) {
+            setBalance(prev => prev + bonusAmount);
+            toast({
+                title: "Welcome!",
+                description: `You received a ${bonusAmount} rupee welcome bonus!`,
+            });
+        }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
 
   const handleSpinClick = () => {
     if (isSpinning || isWatchingAd) return;
