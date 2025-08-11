@@ -25,6 +25,7 @@ const offset = anglePerSegment / 2;
 export default function HomePage() {
   const [rotation, setRotation] = useState(offset);
   const [isSpinning, setIsSpinning] = useState(false);
+  const [spinCount, setSpinCount] = useState(0);
   const [spinsRemaining, setSpinsRemaining] = useState(7);
   const [showAdDialog, setShowAdDialog] = useState(false);
   const [isWatchingAd, setIsWatchingAd] = useState(false);
@@ -40,18 +41,34 @@ export default function HomePage() {
     }
 
     setIsSpinning(true);
+    const newSpinCount = spinCount + 1;
+    setSpinCount(newSpinCount);
     setSpinsRemaining(prev => prev - 1);
     
-    const randomSpin = Math.floor(Math.random() * 360);
+    let winningIndex;
+    let finalRotation;
+
+    if (newSpinCount === 20) {
+      // Rig the spin to land on 99
+      winningIndex = segments.findIndex(s => s.text === "99");
+      if (winningIndex === -1) {
+        // Fallback to random if "99" is not found
+        winningIndex = Math.floor(Math.random() * numSegments);
+      }
+    } else {
+      winningIndex = Math.floor(Math.random() * numSegments);
+    }
+    
+    // Calculate the angle to land on the winning segment
+    const targetAngle = (winningIndex * anglePerSegment);
+    const randomSpin = 360 - targetAngle - (Math.random() * anglePerSegment);
     const newRotation = rotation - (rotation % 360) + randomSpin + 360 * 5; 
     setRotation(newRotation);
 
     setTimeout(() => {
       setIsSpinning(false);
       
-      const finalAngle = 360 - (newRotation % 360) + offset;
-      let winningIndex = Math.floor(finalAngle / anglePerSegment) % numSegments;
-      
+      // We already know the winning index
       const prizeText = segments[winningIndex]?.text;
       if (prizeText) {
         const prizeAmount = parseInt(prizeText, 10);
@@ -102,10 +119,6 @@ export default function HomePage() {
         </div>
 
         <div className="relative flex items-center justify-center my-8">
-            <div className="absolute top-[-10px] left-1/2 -translate-x-1/2 w-0 h-0 
-              border-l-[15px] border-l-transparent 
-              border-r-[15px] border-r-transparent 
-              border-t-[20px] border-t-primary z-10" />
             <SpinningWheel rotation={rotation} />
         </div>
         
